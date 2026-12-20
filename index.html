@@ -46,6 +46,12 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 .recbadge{position:absolute;top:1mm;background:#a30e27;padding:0 2mm;z-index:2}.draw{background:#e4eff3;display:flex;align-items:center;justify-content:space-around;padding:3mm}.folder{background:#2974b0;color:white;font-weight:bold;border-left:2mm solid #1e5783;padding:2mm}.zoom{margin:2mm 5mm;font-size:11pt}.zoom>div{border-bottom:1px solid #bad0de;padding:1mm 0}.caption{text-align:center;padding:1.5mm;font-size:9pt;font-weight:bold}.wide{width:98%}article hr{border:none;border-bottom:1px solid #d9e6ec}
 .foot{background:#e0f2ee;padding:3mm 4mm;font-weight:bold;font-size:10.5pt}.say{font-size:10.7pt}
 }
+#device,#part{font-size:14px;color:#cbf3ed;overflow-wrap:anywhere}
+#result,#remaining{font-weight:bold;color:#075c56}
+#quiet{background:#fff0d6;color:#6b3600;padding:8px}
+.verify{display:flex;align-items:center;gap:8px;padding:10px;margin-top:8px;background:#e0f2ee;color:#06534c;cursor:pointer}
+.verify input{width:21px;height:21px;flex:none;accent-color:#006e69;margin:0}
+#send{margin-top:22px}
 </style>
 <header><div><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#006e69"/><path d="M9 22h4l3-8 5 17 5-21 4 15 2-3h4" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>まごころ</b><h1>業務改善レコーダー</h1></div>
 <button class="print" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>図解を印刷</button></div></header>
@@ -58,20 +64,20 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <section>
 <div id="pcHelp">
 <h2>画面と声を一緒に録る</h2>
-<p class="tip">初めての方は、まず10秒だけ録って声を聞いてみましょう。</p>
+<p class="tip">まず10秒録って再生し、自分の声が聞こえてから本番へ。</p>
 <ol class="steps">
 <li><b>使う資料を開いておく</b><small>ログインを済ませ、関係のない画面と通知を閉じます。</small></li>
 <li><b>下の「マイクを確認」を押す</b><small>「許可」を選び、話すと緑の帯が動くことを確認します。</small></li>
-<li><b>「画面を選んで録画」を押す</b><small>複数のアプリを使うなら「画面全体」、1つだけなら「ウィンドウ」。映す画面の絵をクリックし「共有」で録画開始です。</small></li>
+<li><b>「画面を選んで録画」を押す</b><small>1つのアプリなら「ウィンドウ」、複数を行き来するときだけ「画面全体」。映す画面の絵をクリックし「共有」で録画開始です。</small></li>
 </ol></div>
 <div id="machine">
 <div class="deck">
 <div class="line"><b id="state" class="signal">録画前</b><span class="time" id="clock">00:00:00</span></div>
 <div id="meter"><div id="bar"></div></div>
-<div role="status" id="notice">まずは声が入るかテストします。</div>
+<div id="device"></div><div id="part"></div><p id="quiet" role="alert" hidden></p><div role="status" id="notice">まずは声が入るかテストします。</div>
 <div class="flex"><button id="mic">マイクを確認</button><button id="start" class="record" hidden>● 画面を選んで録画</button><button id="cancel" hidden>マイクを切る</button><button id="pause" hidden>一時停止</button><button id="stop" class="record" hidden>■ 録画を終了</button></div>
 </div>
-<p class="tip" id="endHelp">作業後はこのタブに戻って「録画を終了」。下で再生して保存します。音はマイクのみ。長い作業は区切って保存してください。</p>
+<p class="tip" id="endHelp">1本10分以内が目安です。長い録画は約10分ごとに区切り、前の動画をPCへ保存します。自動保存がブロックされた場合と最後の動画は、下の一覧から手動で保存してください。</p>
 <details><summary>録画できないとき</summary><p>パソコンの Edge または Chrome で開きます。LINE WORKS内で開いて録画できない場合は、案内のリンクを右クリックしてリンク先をコピーし、EdgeかChromeの上のアドレス欄に貼り付けて Enter を押します。マイクが使えないときはアドレス欄の左からマイクを許可し、Windows のマイク設定と入力機器も確認します。共有画面では、画面の絵を選ぶと「共有」が押せます。画面が鏡のように重なったら、見せたい資料に切り替えてください。</p></details>
 </div>
 <div id="mobileHelp" hidden>
@@ -79,7 +85,7 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <p class="tip">スマホの標準カメラを使います。PCへ移さず、そのまま提出できます。</p>
 <ol class="steps">
 <li><b>カメラを開き「ビデオ」または「動画」へ</b><small>横向きで赤い丸を押します。まず10秒試し撮りして、声と文字を確認。</small></li>
-<li><b>完成見本 → 元の資料 → 転記先の順に</b><small>資料がある場所を言い、全体を映してから該当欄に寄り、指で示して3秒止めます。移動中は録画を止め、次の冒頭で「2本目、次は…」とつなぎます。</small></li>
+<li><b>完成見本 → 元の資料 → 転記先の順に</b><small>資料がある場所を言い、全体を映してから該当欄に寄り、指で示して3秒止めます。1本10分を目安に移動時は録画を止め、次の冒頭で「2本目、次は…」とつなぎます。</small></li>
 <li><b>停止して写真アプリで再生</b><small>最後に完成の確認方法を説明します。動画は下の「DX録画」へ手動で提出します。</small></li>
 </ol>
 <button class="primary" id="choose">撮影済みの動画を取り込む</button>
@@ -95,7 +101,7 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 </div>
 <section id="handoff">
 <h2>再生して、提出の準備をする</h2>
-<p class="tip" id="empty">録画を終了するか、撮影済みの動画を選ぶと、ここに表示されます。</p>
+<div id="result" role="status"></div><div id="remaining" role="status"></div><p class="tip" id="empty">録画を終了するか、撮影済みの動画を選ぶと、ここに表示されます。</p>
 <div class="fields"><label>事業所名<input id="office" maxlength="45" placeholder="例　デイサービス"></label><label>業務名<input id="task" maxlength="60" placeholder="例　月末の売上集計"></label><label>頻度・所要時間（任意）<input id="freq" maxlength="50" placeholder="例　毎月1回・30分"></label></div>
 <input type="file" id="picker" accept="video/*,.mov,.mp4,.webm,.m4v" multiple>
 <div class="flex"><button id="add" class="smallbtn">＋ 撮影済み動画を追加</button><span class="tip" id="count"></span></div>
@@ -105,11 +111,11 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <label>補足（任意）<textarea rows="2" id="extra" placeholder="例　2本目は別室のファイルを使います"></textarea></label>
 <label for="memo">提出メモ（動画と一緒に渡せます）</label>
 <textarea id="memo" readonly></textarea><div class="flex"><button id="saveMemo">メモを保存</button><button id="copy">メモをコピー</button><small role="status" id="feedback"></small></div>
-<p class="tip">動画の保存は各動画のボタンから。提出前に保存先でファイルを確認してください。自動送信はありません。</p>
+<p class="tip">通常は「ダウンロード」に保存します。スマホで再生できなければ、PCのChromeかEdgeに保存した動画をドラッグして確認してください。自動送信はありません。</p>
 </div>
-<div id="send"><h3>LINE WORKS で提出</h3><p class="path">トーク <i>›</i> 案内のトーク <i>›</i> フォルダ <i>›</i> <span>DX録画</span></p>
+<div id="send"><h3>LINE WORKS で提出</h3><p class="path">トーク <i>›</i> この案内が届いたトーク <i>›</i> フォルダ <i>›</i> <span>DX録画</span></p>
 <p>「DX録画」を開いてから、追加・アップロードの操作で動画を選びます。PCは保存先（通常はダウンロード）、スマホは写真・動画から選んでください。完了後、一覧で本数を確認します。</p>
-<p class="warning">グループの他のメンバーも閲覧できる可能性があります。社長だけに見せたい内容が映っていたら、アップロードせず社長にご相談ください。</p></div>
+<p class="warning">このフォルダはグループの他のメンバーも見られる可能性があります。提出先と動画の内容を確認してください。</p></div>
 </section>
 </main>
 <div id="paper">
@@ -120,11 +126,11 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <div class="scene">
 <div class="mock">
 <div class="win" style="color:white;background:#596271">LINE WORKS　　 トーク</div>
-<div style="padding:2mm 4mm;font-weight:bold">案内のトーク</div>
+<div style="padding:2mm 4mm;font-weight:bold">この案内が届いたトーク</div>
 <div style="background:#c8d0e0;padding:4mm"><div style="background:white;border-radius:0 3mm 3mm;padding:3mm;font-size:10pt"><b>【業務改善】録画はこちら</b><br>パソコンで下のリンクを押します。<br><a class="hit" style="margin:3mm 0 1mm;color:#085aba;font:9.5pt/1.4 Arial;overflow-wrap:anywhere" href="https://magokororehay-create.github.io/dx-rec/">https://magokororehay-create.github.io/dx-rec/</a></div></div>
 <div class="caption">青い文字を1回押すとレコーダーが開きます。</div>
 </div>
-<div><h3><em>1</em>青い文字を1回押す</h3><p>「トーク」→「案内のトーク」で<b>「【業務改善】録画はこちら」</b>という案内を探します。</p><p>その下の <b>https://</b> で始まる文字に矢印を合わせ、マウスの左ボタンを1回押します。</p><small>開くアプリを聞かれたら Edge または Chrome を選びます。</small></div></div>
+<div><h3><em>1</em>青い文字を1回押す</h3><p>「トーク」→「この案内が届いたトーク」で<b>「【業務改善】録画はこちら」</b>という案内を探します。</p><p>その下の <b>https://</b> で始まる文字に矢印を合わせ、マウスの左ボタンを1回押します。</p><small>開くアプリを聞かれたら Edge または Chrome を選びます。</small></div></div>
 <div class="scene">
 <div class="mock app">
 <div class="appbrand">まごころ　業務改善レコーダー</div>
@@ -139,7 +145,7 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <div class="prompt"><b>マイクの使用を許可しますか？</b><div class="option hit">今回は許可する</div><div class="option">許可しない</div></div>
 <div class="dash inset">● 音声テスト中 <span>00:00:00</span><div class="rail"><div></div></div><b class="white" style="color:white;background:#be3034">● 画面を選んで録画</b></div>
 </div>
-<div><h3><em>3</em>声を出してみる</h3><p>小さな画面が出たら<b>「許可」</b>または<b>「今回は許可する」</b>を押します。すでに許可済みのときは、そのまま進みます。</p><p>「テストです」と話し、緑の帯が動いたら準備完了です。</p><small>動かなければマイクの接続やミュートを確認してください。</small></div></div>
+<div><h3><em>3</em>声を出してみる</h3><p>小さな画面が出たら<b>「許可」</b>または<b>「今回は許可する」</b>を押します。すでに許可済みのときは、そのまま進みます。</p><p>「テストです」と話します。音を検出すると録画ボタンを押せます。</p><small>押せないときはマイク名とミュートを確認します。</small></div></div>
 <div class="foot">次のページで画面を選びます。まだ録画は始まっていません。</div>
 </article>
 <article>
@@ -149,22 +155,22 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <div class="scene">
 <div class="mock">
 <div class="win">共有する内容を選択してください</div>
-<div class="chooser">タブ　　ウィンドウ　　 <b class="hit">① 画面全体</b></div>
-<div class="screen hit"><div class="sample">▦　売上集計表<div class="tablegrid"></div></div><b>② 画面 1</b></div>
+<div class="chooser">タブ　 <b class="hit">① ウィンドウ</b>　 画面全体</div>
+<div class="screen hit"><div class="sample">▦　売上集計表<div class="tablegrid"></div></div><b>② 売上集計表</b></div>
 <div class="actions"><b class="blue hit">③ 共有</b>　キャンセル</div>
 </div>
-<div><h3><em>4</em>映す画面を選ぶ</h3><p>① 「画面全体」を押します。<br>② 作業する画面の絵を押します。<br>③ 右下の「共有」を押します。</p><p><b>ここで録画が始まります。</b>「共有」は録画する画面を選ぶ操作です。動画は送信されません。</p><small>1つのアプリだけを見せる場合は「ウィンドウ」を選びます。</small></div></div>
+<div><h3><em>4</em>映す画面を選ぶ</h3><p>① 「ウィンドウ」を押します。<br>② 作業する画面の絵を押します。<br>③ 右下の「共有」を押します。</p><p><b>ここで録画が始まります。</b>「共有」は録画する画面を選ぶ操作です。動画は送信されません。</p><small>複数のアプリを行き来するときだけ「画面全体」を選びます。</small></div></div>
 <div class="scene compact">
 <div class="mock app">
 <div class="appbrand">まごころ　業務改善レコーダー</div>
 <div class="dash inset"><strong style="color:#ff9389">●</strong> 録画中 <span>00:00:10</span><div class="rail"><div></div></div>終わったらこのタブに戻って<br>「録画を終了」を押します。<br><br><b class="white">一時停止</b>　<b class="hit white" style="color:white;background:#be3034">■ 録画を終了</b></div></div>
-<div><h3><em>5</em>話しながら作業する</h3><p>見せたい資料を開きます。画面が鏡のように重なっても、資料に切り替えれば大丈夫です。</p><p>終わったらレコーダーに戻り、<b>「録画を終了」</b>を押します。</p><small>途中で休むときは「一時停止」→「再開」。長い作業は分けて保存します。</small></div></div>
+<div><h3><em>5</em>話しながら作業する</h3><p>まず10秒だけ試し撮りします。本番は1本10分以内が目安です。</p><p>終わったらレコーダーに戻り、<b>「録画を終了」</b>を押します。</p><small>約10分ごとに区切り、前の動画は自動保存を試みます。最後の動画は手動で保存します。</small></div></div>
 <div class="scene compact">
 <div class="mock app">
 <div class="mini"><strong>再生して、提出の準備をする</strong><div class="twocol"><div>事業所名<div class="box">デイサービス</div></div><div>業務名<div class="box">月末集計</div></div></div>
-<div class="twocol"><div class="player"><b class="hit">▶</b>　0:00</div><div>1本目　PC録画<br><b class="green hit">動画を保存</b><br><span class="faint">一覧から外す</span></div></div></div></div>
-<div><h3><em>6</em>声を聞いて保存する</h3><p>▶で映像と声を確認。試し撮りは「一覧から外す」で外し、手順2から本番を録ります。</p><p>事業所名・業務名を入れ、<b>「動画を保存」</b>を1本ずつ押します。保存先は通常「ダウンロード」です。</p></div></div>
-<div class="foot">保存した動画が開けるまで閉じないでください。提出方法と話す見本は「共通編」へ。</div>
+<div class="twocol"><div class="player"><b class="hit">▶</b>　0:00</div><div>1本目　PC録画<br><b class="green hit">動画を保存</b><br><span class="faint">一覧から外す</span></div></div><div class="hit" style="font-size:9pt">☑ 保存先で映像と声を確認しました</div></div></div>
+<div><h3><em>6</em>声を聞いて保存する</h3><p>▶で自分の声が聞こえたら、試し撮りは「一覧から外す」で外し、手順2から本番を録ります。</p><p>事業所名・業務名を入れ、未保存の動画は<b>「動画を保存」</b>を押します。「ダウンロード」で1本ずつ再生し、左図の確認欄にチェックします。</p></div></div>
+<div class="foot">自動保存分も確認します。見つからないときは一覧から再度保存してください。すべて確認するまでページを閉じないでください。</div>
 </article>
 <article>
 <div class="line"><span>まごころ　業務改善レコーダー</span><span>スマホ編　1 / 1</span></div>
@@ -182,7 +188,7 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <div><h3><em>2</em>どの資料を使うか示す</h3><p>まず完成見本を映します。次に資料を出す場所、表紙、使う欄、書き写す先の順に映します。</p><p>「棚の青いファイルから残数を発注表に写します」</p><small>全体を映してから近づき、数字の横を指して3秒止めます。文字を指で隠さないようにしましょう。</small></div></div>
 <div class="scene">
 <div><div class="device"><div class="lens"><b class="recbadge">● 00:01:25</b><div class="sheet">発注表<div class="tablegrid"></div></div></div><div class="camera hit"><div class="square"></div></div></div><div class="caption">録画を止めるときは ■ を押します</div></div>
-<div><h3><em>3</em>移動するときは止める</h3><p>歩きながら撮る必要はありません。次の場所でまた録画し、<b>「備品発注の2本目。次は事務室です」</b>とつなぎます。</p><p>最後に完成の目印を伝えて停止。写真アプリで本番の動画を見直します。</p></div></div>
+<div><h3><em>3</em>移動するときは止める</h3><p>1本10分以内が目安です。次の場所でまた録画し、<b>「備品発注の2本目。次は事務室です」</b>とつなぎます。</p><p>最後に完成の目印を伝えて停止。写真アプリで本番の動画を見直します。</p></div></div>
 <div class="foot">パソコンでまとめたい場合だけ、動画をPCにコピーし、レコーダーの「スマホで資料」→「撮影済みの動画を取り込む」を押します。提出方法は「共通編」へ。</div>
 </article>
 <article>
@@ -198,24 +204,43 @@ em{font: bold 13pt/8mm Arial;min-width:8mm;border-radius:50%;background:#006e69;
 <h2>LINE WORKS に動画を入れる</h2>
 <div class="scene compact">
 <div class="mock">
-<div class="win">トーク　　 案内のトーク</div>
+<div class="win">トーク　　 この案内が届いたトーク</div>
 <div class="chooser">ノート　 予定　 タスク　 <b class="hit">フォルダ</b></div>
-<div class="mini"><b>案内のトーク</b><hr><span class="blue">＋ 新規作成</span><hr><div class="hit wide">📁　DX録画</div><hr><span class="faint">📁　その他のフォルダ</span></div></div>
-<div><h3><em>1</em>「DX録画」を開く</h3><p>「トーク」から<b>「案内のトーク」</b>を選びます。ルームのメニューを開き<b>「フォルダ」→「DX録画」</b>を押します。</p><p>ここではまだ「＋ 新規作成」を押しません。先に「DX録画」の中に入ります。</p></div></div>
+<div class="mini"><b>この案内が届いたトーク</b><hr><span class="blue">＋ 新規作成</span><hr><div class="hit wide">📁　DX録画</div><hr><span class="faint">📁　その他のフォルダ</span></div></div>
+<div><h3><em>1</em>「DX録画」を開く</h3><p>「トーク」から<b>「この案内が届いたトーク」</b>を選びます。ルームのメニューを開き<b>「フォルダ」→「DX録画」</b>を押します。</p><p>ここではまだ「＋ 新規作成」を押しません。先に「DX録画」の中に入ります。</p></div></div>
 <div class="scene compact">
 <div class="mock">
-<div class="win">案内のトーク　＞　DX録画</div>
+<div class="win">この案内が届いたトーク　＞　DX録画</div>
 <div class="mini"><span class="blue hit">＋ 新規作成</span>　または　<b class="hit">＋</b><div class="option">ファイルをアップロード</div><div class="twocol"><div class="box">パソコン<br><b>ダウンロード</b></div><div class="box">スマホ<br><b>写真・動画</b></div></div></div>
 </div>
-<div><h3><em>2</em>動画を選んで入れる</h3><p>追加やアップロードのボタンを押し、保存した本番の動画を選びます。複数あれば順番に。PCの提出メモがあれば一緒に入れます。</p><p><b>完了後に一覧で本数を確認</b>します。元の動画は残してください。</p></div></div>
-<p class="warning">他のメンバーも見られる可能性があります。社長だけに見せたい内容はアップロードせず、社長にご相談ください。</p>
+<div><h3><em>2</em>動画を選んで入れる</h3><p>追加やアップロードのボタンを押し、保存した本番の動画を選びます。複数あれば順番に。PCの提出メモがあれば一緒に入れます。</p><p><b>完了後に一覧で本数を確認</b>します。原本は残します。スマホで再生できない場合はPCのEdgeかChromeで開きます。</p></div></div>
+<p class="warning">グループの他のメンバーも見られる可能性があります。提出先と動画の内容を確認してください。</p>
 <small>図は操作の見本です。機種やアプリによって、ボタンの名前と位置が異なります。</small>
 </article></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-let mode='idle', audio, display, recorder, ctx, frame, interval, since, elapsed=0, session=0, serial=0;
+let mode='idle', audio, display, recorder, ctx, interval, since, elapsed=0, session=0, meterTimer, lastSound=0, partStart=0, partCount=0, activeStream, pendingParts=0, finishMessage="", soundDetected=false;
 const clips=[];
+const partMs=10*60*1000;
+const quietMs=15000;
+const formats=['video/mp4;codecs=avc3.42001E,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm'];
+function audioStatus(peak,track){
+  const now=performance.now();
+  const muted=track.muted||!track.enabled||track.readyState!=='live';
+  if(!muted && peak>=0.012){
+    lastSound=now;soundDetected=true;
+  }
+  if(mode==='ready'){
+    const enable=soundDetected&&!muted&&now-lastSound<30000;
+    $('start').disabled=!enable;
+    $('notice').textContent=enable?'音を検出しました。画面を選び、まず10秒録って聞いてください。':'「テストです」と話してください。声を出しても進めなければ、マイクの選択・ミュートを確認してください。';
+  }
+  const warn=mode==='live'&&(muted||now-lastSound>quietMs);
+  $('quiet').hidden=!warn;
+  if(warn)$('quiet').textContent='音がほとんど入りません。説明中ならマイクの接続・ミュートをご確認ください。録画は続いています。';
+  document.title=warn?'⚠ マイクを確認してください':mode==='live'?'● 録画中｜まごころ':'まごころ 業務改善レコーダー';
+}
 const pad=n=>String(n).padStart(2,'0');
 function stamp(){
   const d=new Date();
@@ -250,7 +275,9 @@ function state(next,msg){
 function release(stream){stream?.getTracks().forEach(t=>t.stop())}
 function cleanup(){
   session++;
-  clearInterval(interval);cancelAnimationFrame(frame);
+  clearInterval(interval);clearInterval(meterTimer);
+  $('quiet').hidden=true;$('device').textContent='';$('part').textContent='';
+  activeStream=null;document.title='まごころ 業務改善レコーダー';
   release(display);release(audio);
   display=audio=recorder=null;
   ctx?.close().catch(()=>{});ctx=null;$('bar').style.width='0';
@@ -262,12 +289,15 @@ $('mic').onclick=async()=>{
   $('clock').textContent='00:00:00';
   state('ask','マイクの使用を許可してください。');
   try{
+    soundDetected=false;lastSound=0;$('start').disabled=true;
     ctx=new AudioContext();
     await ctx.resume();
     if(token!==session)return;
     const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
     if(token!==session){release(stream);return}
     audio=stream;
+    const track=audio.getAudioTracks()[0];
+    $('device').textContent='使用中のマイク　'+(track.label||'標準のマイク');
     audio.getAudioTracks()[0].onended=()=>{if(token===session)finish('マイクが切れました。録画に声が入っているか確認してください。')};
     const analyser=ctx.createAnalyser();analyser.fftSize=1024;
     ctx.createMediaStreamSource(audio).connect(analyser);
@@ -276,65 +306,127 @@ $('mic').onclick=async()=>{
       analyser.getFloatTimeDomainData(samples);
       let peak=0;for(const v of samples)peak=Math.max(peak,Math.abs(v));
       $('bar').style.width=Math.min(100,peak*340)+'%';
-      frame=requestAnimationFrame(meter);
+      audioStatus(peak,track);
     }
-    meter();state('ready','「テストです」と話してください。緑の帯が動いたら、画面を選びます。まだ録画されていません。');
+    state('ready','声を出してください。');meter();meterTimer=setInterval(meter,55);
   }catch(e){if(token===session)reset('マイクが使えません。接続・使用許可を確認して、もう一度「マイクを確認」を押してください。')}
 };
+function duration(){
+  return elapsed+(mode==='live'?performance.now()-since:0);
+}
 function tick(){
-  const t=Math.floor((elapsed+(mode==='live'?performance.now()-since:0))/1000);
+  const ms=duration(),t=Math.floor(ms/1000);
   $('clock').textContent=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(pad).join(':');
+  if(mode!=='live'||ms-partStart<partMs||pendingParts)return;
+  const prior=recorder;
+  if(!prior||prior.state!=='recording')return;
+  try{
+    // Start the next independently playable file before releasing the old encoder.
+    startPart();
+    pendingParts++;
+    prior.stop();
+  }catch{
+    finish('録画の分割ができなかったため終了しました。動画を確認してください。');
+  }
 }
 function finish(msg=''){
   if(mode==='finish'||mode==='idle')return;
   if(!recorder){reset(msg);return}
-  if(mode==='live')elapsed+=performance.now()-since;
+  elapsed=duration();finishMessage=msg;
   state('finish',msg);tick();clearInterval(interval);
   if(recorder.state!=='inactive')recorder.stop();
-  // Release tracks in onstop after the last dataavailable event.
+}
+function endSession(){
+  if(recorder||pendingParts)return;
+  const note=finishMessage||'録画を終了しました。動画ごとに保存と再生を確認してください。';
+  reset(note);
+  $('result').textContent=note;
+  review();
+}
+function startPart(){
+  let rec;
+  for(const mimeType of formats){
+    if(!MediaRecorder.isTypeSupported(mimeType))continue;
+    try{
+      const candidate=new MediaRecorder(activeStream,{mimeType,videoBitsPerSecond:2400000});
+      candidate.start(1000);
+      rec=candidate;break;
+    }catch{ /* Try the next available encoder. */ }
+  }
+  if(!rec)throw Error('録画形式に未対応');
+  recorder=rec;
+  partStart=duration();partCount++;
+  const token=session,chunks=[],created=stamp();
+  let failed=false;
+  $('part').textContent='この録画の '+partCount+' 区間目　'+(rec.mimeType.includes('mp4')?'MP4':'WebM')+(partCount>1?'　前の区間は保存先を確認してください。':'');
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onerror=()=>{
+    failed=true;
+    if(session===token)finish('録画が中断しました。映像と音声を確認し、不足分を録り直してください。');
+  };
+  rec.onstop=()=>{
+    if(token!==session)return;
+    const previous=rec!==recorder;
+    if(previous)pendingParts--;
+    else {
+      if(mode!=='finish')finish('録画が中断しました。残った動画を確認してください。');
+      recorder=null;release(display);release(audio);
+    }
+    if(chunks.length){
+      const type=chunks[0].type||rec.mimeType;
+      const clip=appendClip(new Blob(chunks,{type}),created);
+      if(previous && !failed && clip){
+        requestSave(clip,true);
+      }
+    }else{
+      const message='録画データがない区間があります。残った動画を確認し、不足分を録り直してください。';
+      finishMessage=message;
+      if(previous)finish(message);
+    }
+    refresh();endSession();
+  };
 }
 $('start').onclick=async()=>{
+  if($('start').disabled||mode!=='ready')return;
   const token=session;
   state('select','映す画面を選び「共有」を押してください。');
   try{
-    const screen=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15,max:24}},audio:false});
+    const screen=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:1920,max:1920},height:{ideal:1080,max:1080},frameRate:{ideal:15,max:24}},audio:false});
     if(token!==session){release(screen);return}
     display=screen;
     const video=screen.getVideoTracks()[0];
-    const stream=new MediaStream([video,...audio.getAudioTracks()]);
-    const mimeType=['video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
-    const rec=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),videoBitsPerSecond:2400000});
-    const chunks=[], created=stamp();
-    video.onended=()=>{if(token===session)finish('画面共有を停止したため、録画を終了しました。')};
-    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-    rec.onerror=()=>finish('録画が中断されました。残った映像を確認してください。');
-    rec.onstop=()=>{
-      if(token!==session)return;
-      const note=$('notice').textContent;
-      const type=chunks[0]?.type||rec.mimeType||'video/webm';
-      reset(note||'録画を終了しました。下の動画を確認して保存してください。');
-      if(!chunks.length){$('notice').textContent='録画データがありません。少し長めに録り直してください。';return}
-      appendClip(new Blob(chunks,{type}),created);
-      review();
-    };
-    rec.start(1000);recorder=rec;elapsed=0;since=performance.now();
-    state('live','資料に切り替えて、普段どおり作業してください。終わったらこのタブに戻って「録画を終了」を押します。');
+    activeStream=new MediaStream([video,...audio.getAudioTracks()]);
+    video.onended=()=>{if(token===session)finish('画面共有が止まりました。下の動画を確認して保存してください。')};
+    elapsed=0;partCount=0;pendingParts=0;finishMessage='';
+    $('result').textContent='';
+    startPart();since=performance.now();lastSound=since;
+    state('live','普段どおり作業し、終わったらこのタブで「録画を終了」を押してください。');
     tick();interval=setInterval(tick,300);
-  }catch(e){if(token===session)reset(display?'録画を開始できません。PCのEdgeかChromeでやり直してください。':'画面共有が始まりませんでした。マイクを切りました。もう一度マイクの確認から始めてください。')}
+  }catch(e){if(token===session)reset(display?'録画できません。最新版のEdgeかChromeでやり直してください。':'画面共有が始まりませんでした。もう一度マイクの確認から始めてください。')}
 };
 $('pause').onclick=()=>{
   if(mode==='live'){
     recorder.pause();elapsed+=performance.now()-since;
     state('paused','画面と声の記録を止めています。共有とマイクの接続は続いています。');
   }else if(mode==='paused'){
-    recorder.resume();since=performance.now();state('live','録画を再開しました。作業が済んだら録画を終了してください。');
+    recorder.resume();since=performance.now();lastSound=since;state('live','録画を再開しました。作業が済んだら録画を終了してください。');
   }
   tick();
 };
 $('stop').onclick=()=>finish();
 const clean=s=>s.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'＿').slice(0,36);
 function base(){return [clean($('office').value)||'事業所',clean($('task').value)||'業務'].join('_')}
-function filename(c){return c.saved||base()+'_'+c.created+'_'+pad(c.id)+'.'+c.ext}
+function filename(c){
+  return c.requested||base()+'_'+c.created+'.'+c.ext;
+}
+function requestSave(c,automatic=false){
+  const name=automatic&&!($('office').value.trim()&&$('task').value.trim())?'PC録画_'+c.created+'.'+c.ext:filename(c);
+  c.requested=name;
+  c.check.hidden=false;
+  c.el.querySelector('small').textContent=(automatic?'分割した動画の自動保存を試みました。':'保存操作を開始しました。')+' ダウンロード先で動画を開き、声と画面を確認してください。見つからなければもう一度「動画を保存」を押します。';
+  try{download(c.url,name)}catch{c.el.querySelector('small').textContent='保存できません。空き容量や設定を確認し、もう一度保存してください。'}
+  refresh();
+}
 function download(url,name){
   const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
 }
@@ -342,7 +434,7 @@ function appendClip(blob,created){
   const imported=blob instanceof File;
   const ext=imported?((blob.name.match(/\.([a-z0-9]+)$/i)||[])[1]||''):(blob.type.includes('mp4')?'mp4':'webm');
   if(!blob.size||!/^(mov|mp4|webm|m4v|avi|mkv|3gp|mts|mpeg|mpg|3g2)$/i.test(ext))return false;
-  const c={blob,created,id:++serial,ext,url:URL.createObjectURL(blob),imported};
+  const c={blob,created:created+'_'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36),ext,url:URL.createObjectURL(blob),imported,verified:false};
   const el=document.createElement('figure');c.el=el;
   el.innerHTML='<div><video playsinline controls preload="metadata"></video><p class="warning" hidden>この環境では再生できません。元の端末や別のプレーヤーで声と映像を確認してください。</p></div><figcaption><div class="file"></div><div class="meta"></div><label>どの場面ですか？（任意）<input placeholder="例　事務室で日報を確認" maxlength="80"></label><p class="tip"></p><div class="flex"><button class="primary"></button><button class="smallbtn">一覧から外す</button></div><small></small></figcaption>';
   const v=el.querySelector('video');v.onerror=()=>el.querySelector('.warning').hidden=false;
@@ -350,29 +442,35 @@ function appendClip(blob,created){
   el.querySelector('.meta').textContent=(imported?'取込元　'+blob.name:'画面とマイク')+'　'+(blob.size/1048576).toFixed(2)+' MB';
   c.label=el.querySelector('input');c.label.oninput=refresh;
   const [save,remove]=el.querySelectorAll('button');
+  c.check=document.createElement('label');c.check.className='verify';c.check.hidden=true;
+  c.check.innerHTML='<input type="checkbox"> 保存先で映像と声を確認しました';
+  el.querySelector('figcaption').append(c.check);
+  c.check.firstChild.onchange=()=>{c.verified=c.check.firstChild.checked;refresh()};
   save.textContent=imported?'名前を付けてコピーを保存':'動画を保存';
   save.onclick=()=>{
+    if(c.requested){requestSave(c);return}
     for(const id of ['office','task']){
       if(!$(id).value.trim()){$(id).focus();$(id).setCustomValidity('ファイル名に使います。入力してください。');$(id).reportValidity();return}
     }
-    const name=filename(c);download(c.url,name);c.saved=name;
-    el.querySelector('small').textContent='保存操作を開始しました。保存先で確認してください。';refresh();
+    requestSave(c);
   };
   remove.onclick=()=>{
     if(!imported&&!confirm('この録画を一覧から外しますか？ 保存していない動画は元に戻せません。'))return;
     v.pause();el.remove();URL.revokeObjectURL(c.url);clips.splice(clips.indexOf(c),1);refresh();
   };
-  clips.push(c);$('clips').append(el);return true;
+  clips.push(c);$('clips').append(el);return c;
 }
 function refresh(){
   $('feedback').textContent='';
   $('empty').hidden=!!clips.length;$('notes').hidden=!clips.length;
   $('count').textContent=clips.length?'動画 '+clips.length+'本':'';
+  const pending=clips.filter(c=>!c.imported&&!c.verified).length;
+  $('remaining').textContent=pending?'保存先での再生確認があと '+pending+' 本あります。確認が終わるまで閉じないでください。':clips.length?'提出する動画と送付先を確認し、LINE WORKSへ手動で提出してください。':'';
   const lines=clips.map((c,i)=>{
     const name=filename(c);
     c.el.querySelector('.file').textContent=(i+1)+'本目　'+(c.imported?'撮影済み動画':'PC録画');
-    c.el.querySelector('.tip').textContent=(c.saved?'保存操作時の名前　':'保存予定名　')+name;
-    return (i+1)+'本目　'+(c.imported&&!c.saved?c.blob.name:name)+'　'+c.label.value;
+    c.el.querySelector('.tip').textContent=(c.verified?'✓ 再生確認済み　':c.requested?'保存先を確認　':'保存予定名　')+name;
+    return (i+1)+'本目　'+(c.imported&&!c.requested?c.blob.name:name)+'　'+c.label.value;
   });
   $('memo').value=['【DX録画】'+base(),'頻度・所要時間　'+($('freq').value||'動画内で説明'),'動画 '+clips.length+'本',...lines,'補足　'+$('extra').value].join('\n');
 }
@@ -392,5 +490,5 @@ $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('memo').value);$('feedback').textContent='コピーしました。'}
   catch{$('memo').select();$('feedback').textContent='選択した文字をコピーしてください。'}
 };
-window.onbeforeunload=e=>{if(mode!=='idle'||clips.some(c=>!c.imported&&!c.saved)){e.preventDefault();e.returnValue=true}};
+window.onbeforeunload=e=>{if(mode!=='idle'||clips.some(c=>!c.imported&&!c.verified)){e.preventDefault();e.returnValue=true}};
 </script></html>
